@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+- **EN:** Recipes: read from the trade skill window (with materials), shared with friends in checksummed packets, searchable ("who can make this?"), shown in item tooltips. Crafting orders to all friends who have the addon; only friends who know the recipe see them; offers with fee (free, tip, gold, negotiable) and material split; accept, mail or whisper. Material tracker in its own movable window. New tabs *Recipes* and *Orders*, more switches in *Craft*, `/bnbc tracker`. Requires Battle.net Buddies 0.14.0. Reading recipes is untested on WoW Forever, see `/bnbc probe`.
+- **DE:** Rezepte: aus dem Handwerksfenster gelesen (mit Zutaten), mit Prüfsumme an Freunde weitergegeben, durchsuchbar ("wer kann das herstellen?"), im Gegenstands-Tooltip. Crafting-Aufträge an alle Freunde mit dem Addon; nur Freunde, die das Rezept kennen, sehen sie; Angebote mit Entgelt (kostenlos, Trinkgeld, Gold, Verhandlung) und Materialaufteilung; Annehmen, Post oder Flüstern. Materialverfolgung in eigenem verschiebbarem Fenster. Neue Reiter *Rezepte* und *Aufträge*, mehr Schalter in *Craft*, `/bnbc tracker`. Braucht Battle.net Buddies ab 0.14.0. Das Lesen der Rezepte ist für WoW Forever ungeprüft, siehe `/bnbc probe`.
+
 ## 0.2.1
 - **EN:** Uses the Battle.net Buddies logo in the addon list. Requires Battle.net Buddies 0.13.1.
 - **DE:** Nutzt das Logo von Battle.net Buddies in der Addon-Liste. Braucht Battle.net Buddies ab 0.13.1.
