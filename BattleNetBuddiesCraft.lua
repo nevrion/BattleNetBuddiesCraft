@@ -1,18 +1,18 @@
--- Postillion Craft: Erweiterung für Postillion.
+-- Battle.net Buddies Craft: Erweiterung für Battle.net Buddies.
 -- Tauscht die Hauptberufe (mit Stufe) automatisch mit Freunden aus, die das Addon ebenfalls haben.
--- Gesendet wird nur an Freunde, die Postillion kennt (Battle.net-Freunde und normale Freundesliste),
+-- Gesendet wird nur an Freunde, die Battle.net Buddies kennt (Battle.net-Freunde und normale Freundesliste),
 -- empfangen wird nur von ihnen. Nie an Gruppe, Gilde oder Welt.
 
-local ADDON = "PostillionCraft"
-local P = _G.Postillion
+local ADDON = "BattleNetBuddiesCraft"
+local P = _G.BattleNetBuddies
 local API = P and P.API
 local PC = {}
-_G.PostillionCraft = PC
+_G.BattleNetBuddiesCraft = PC
 
 local DE = (GetLocale and GetLocale() == "deDE")
 local function L(de, en) return DE and de or en end
 
-local PREFIX = "PostillionC"   -- Addon-Nachrichten-Prefix (höchstens 16 Zeichen)
+local PREFIX = "BNBCraft"   -- Addon-Nachrichten-Prefix (höchstens 16 Zeichen)
 local PROTO = 1
 local RESEND = 1800            -- Sekunden, nach denen der Stand erneut gesendet wird
 local db
@@ -32,7 +32,7 @@ for key, d in pairs(PROFS) do
 end
 local function profName(key) local d = PROFS[key]; return d and (DE and d[1] or d[2]) or key end
 
-local function say(msg) print("|cffffcc5cPostillion Craft:|r " .. msg) end
+local function say(msg) print("|cffffcc5cBattle.net Buddies Craft:|r " .. msg) end
 
 ----------------------------------------------------------------------
 -- Eigene Berufe lesen
@@ -186,7 +186,7 @@ local function installHooks()
 end
 
 ----------------------------------------------------------------------
--- Reiter "Craft" im Postillion-Hauptfenster
+-- Reiter "Craft" im Battle.net Buddies-Hauptfenster
 ----------------------------------------------------------------------
 
 local ownText, friendsText, statText, checks = nil, nil, nil, {}
@@ -211,8 +211,8 @@ local function refreshTab()
       .. "  |cff9a99b8(" .. ago(rows[i].t) .. ")|r"
   end
   friendsText:SetText(#lines > 0 and table.concat(lines, "\n")
-    or L("Noch keine Daten. Freunde mit Postillion Craft erscheinen hier, sobald sie online sind.",
-         "No data yet. Friends with Postillion Craft show up here once they are online."))
+    or L("Noch keine Daten. Freunde mit Battle.net Buddies Craft erscheinen hier, sobald sie online sind.",
+         "No data yet. Friends with Battle.net Buddies Craft show up here once they are online."))
   statText:SetText(L("Gesendet: ", "Sent: ") .. (db.stats.sent or 0) .. L("  Empfangen: ", "  Received: ") .. (db.stats.received or 0)
     .. L("  Abgelehnt (kein Freund): ", "  Rejected (not a friend): ") .. (db.stats.rejected or 0))
 end
@@ -226,7 +226,7 @@ local function buildTab(page)
     line:SetColorTexture(unpack(C.edge)); line:SetHeight(1)
     line:SetPoint("TOPLEFT", 12, y - 16); line:SetPoint("TOPRIGHT", -12, y - 16)
   end
-  head("Postillion Craft", -8)
+  head("Battle.net Buddies Craft", -8)
   local info = U.Text(page, 10, C.dim)
   info:SetPoint("TOPLEFT", 12, -30); info:SetWidth(430)
   info:SetText(L("Tauscht deine Berufe automatisch mit Freunden, die das Addon auch haben. Nur Battle.net- und normale Freunde, nie Gruppe oder Welt.",
@@ -309,13 +309,15 @@ end
 f:SetScript("OnEvent", function(_, event, a1, a2, a3, a4)
   if event == "ADDON_LOADED" then
     if a1 ~= ADDON then return end
-    PostillionCraftDB = PostillionCraftDB or {}
-    db = PostillionCraftDB
+    -- Umbenennung Postillion Craft -> Battle.net Buddies Craft: alte Daten einmalig übernehmen
+    if not BattleNetBuddiesCraftDB then BattleNetBuddiesCraftDB = _G["PostillionCraftDB"] end
+    BattleNetBuddiesCraftDB = BattleNetBuddiesCraftDB or {}
+    db = BattleNetBuddiesCraftDB
     if db.share == nil then db.share = true end        -- Standard: an
     if db.receive == nil then db.receive = true end
     db.profs = db.profs or {}
     db.stats = db.stats or {}
-    if not API then say(L("Postillion fehlt oder ist zu alt (Schnittstelle).", "Postillion is missing or too old (API).")) return end
+    if not API then say(L("Battle.net Buddies fehlt oder ist zu alt (Schnittstelle).", "Battle.net Buddies is missing or too old (API).")) return end
     installHooks()
     API.RegisterTab("craft", "Craft", buildTab, refreshTab)
   elseif event == "PLAYER_LOGIN" then
@@ -332,21 +334,23 @@ f:SetScript("OnEvent", function(_, event, a1, a2, a3, a4)
   end
 end)
 
-SLASH_POSTILLIONCRAFT1 = "/ppc"
-SLASH_POSTILLIONCRAFT2 = "/postillioncraft"
-SlashCmdList["POSTILLIONCRAFT"] = function(msg)
+SLASH_BNBCRAFT1 = "/bnbc"
+SLASH_BNBCRAFT2 = "/buddiescraft"
+SLASH_BNBCRAFT3 = "/ppc"            -- alter Befehl bleibt als Alias
+SLASH_BNBCRAFT4 = "/postillioncraft"
+SlashCmdList["BNBCRAFT"] = function(msg)
   if not db or not API then return end
   local cmd = (msg or ""):match("^(%S*)"):lower()
   if cmd == "" then API.Open("craft")
   elseif cmd == "probe" then PC.Probe()
   elseif cmd == "senden" or cmd == "send" then
-    if not db.share then say(L("Senden ist aus (/ppc teilen schaltet es ein).", "Sending is off (/ppc share turns it on).")) return end
+    if not db.share then say(L("Senden ist aus (/bnbc teilen schaltet es ein).", "Sending is off (/bnbc share turns it on).")) return end
     tick(true); say(L("Berufe werden an online befindliche Freunde gesendet.", "Sending professions to friends who are online."))
   elseif cmd == "teilen" or cmd == "share" then
     db.share = not db.share; say(db.share and L("Senden AN", "Sending ON") or L("Senden AUS", "Sending OFF"))
   elseif cmd == "liste" or cmd == "list" then
     for _, d in pairs(db.profs) do say((d.name or "?") .. ": " .. listLine(d.list) .. " (" .. ago(d.t) .. ")") end
   else
-    say(L("/ppc  Reiter öffnen · /ppc probe · /ppc senden · /ppc teilen · /ppc liste", "/ppc  open the tab · /ppc probe · /ppc send · /ppc share · /ppc list"))
+    say(L("/bnbc  Reiter öffnen · /bnbc probe · /bnbc senden · /bnbc teilen · /bnbc liste", "/bnbc  open the tab · /bnbc probe · /bnbc send · /bnbc share · /bnbc list"))
   end
 end
