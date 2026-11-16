@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+- **EN:** Uses the Battle.net Buddies logo in the addon list. Requires Battle.net Buddies 0.13.1.
+- **DE:** Nutzt das Logo von Battle.net Buddies in der Addon-Liste. Braucht Battle.net Buddies ab 0.13.1.
+
 ## 0.2.0
 - **EN:** Renamed from *Postillion Craft* to **Battle.net Buddies Craft** (command `/bnbc`, `/ppc` still works). Requires Battle.net Buddies 0.13.0 or newer. Saved data is carried over.
 - **DE:** Umbenannt von *Postillion Craft* in **Battle.net Buddies Craft** (Befehl `/bnbc`, `/ppc` funktioniert weiter). Braucht Battle.net Buddies ab 0.13.0. Gespeicherte Daten werden übernommen.

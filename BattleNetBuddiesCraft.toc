@@ -3,7 +3,8 @@
 ## Notes: Extension for Battle.net Buddies: shares your professions automatically with your friends who have it too. Only Battle.net and regular friends, never group or world. Command: /bnbc
 ## Notes-deDE: Erweiterung für Battle.net Buddies: tauscht deine Berufe automatisch mit Freunden aus, die es auch haben. Nur Battle.net- und normale Freunde, nie Gruppe oder Welt. Befehl: /bnbc
 ## Author: nevrion
-## Version: 0.2.0
+## Version: 0.2.1
+## IconTexture: Interface\AddOns\BattleNetBuddies\media\logo.tga
 ## X-License: MIT
 ## X-Website: https://github.com/nevrion/BattleNetBuddiesCraft
 ## Dependencies: BattleNetBuddies

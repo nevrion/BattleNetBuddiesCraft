@@ -6,7 +6,7 @@
 
 Erweiterung für [Battle.net Buddies](https://github.com/nevrion/BattleNetBuddies) (WoW Forever, Interface 16001): Deine Berufe werden **automatisch** mit Freunden ausgetauscht, die dieses Addon auch haben. Battle.net Buddies zeigt sie dann als Symbole in der Freundesliste und im Tooltip, mit Berufsstufe. Befehl im Spiel: `/bnbc`
 
-**Status:** Beta, bisher nur offline (Simulation) geprüft. Voraussetzung: Battle.net Buddies ab Version 0.13.0.
+**Status:** Beta, bisher nur offline (Simulation) geprüft. Voraussetzung: Battle.net Buddies ab Version 0.13.1.
 
 ## Was es tut
 
@@ -50,7 +50,7 @@ Vor dem Test `/console scriptErrors 1` eingeben und den Text eines Lua-Fehlers z
 
 Extension for [Battle.net Buddies](https://github.com/nevrion/BattleNetBuddies) (WoW Forever, Interface 16001): your professions are **automatically** exchanged with friends who have this addon too. Battle.net Buddies then shows them as icons in the friends list and in the tooltip, with skill level. In-game command: `/bnbc`
 
-**Status:** Beta, checked offline (simulation) only so far. Requires Battle.net Buddies 0.13.0 or newer.
+**Status:** Beta, checked offline (simulation) only so far. Requires Battle.net Buddies 0.13.1 or newer.
 
 ## What it does
 
