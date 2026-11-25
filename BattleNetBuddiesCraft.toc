@@ -3,7 +3,7 @@
 ## Notes: Extension for Battle.net Buddies: shares professions and recipes with friends who have it too, recipe search, crafting requests to friends and a material tracker. Only Battle.net and regular friends, never group or world. Command: /bnbc
 ## Notes-deDE: Erweiterung für Battle.net Buddies: tauscht Berufe und Rezepte mit Freunden aus, die es auch haben, Rezeptsuche, Crafting-Anfragen an Freunde und Materialverfolgung. Nur Battle.net- und normale Freunde, nie Gruppe oder Welt. Befehl: /bnbc
 ## Author: nevrion
-## Version: 0.3.0
+## Version: 0.3.1
 ## IconTexture: Interface\AddOns\BattleNetBuddies\media\logo.tga
 ## X-License: MIT
 ## X-Website: https://github.com/nevrion/BattleNetBuddiesCraft

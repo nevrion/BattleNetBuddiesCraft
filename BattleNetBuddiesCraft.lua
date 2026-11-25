@@ -10,6 +10,24 @@
 local ADDON = "BattleNetBuddiesCraft"
 local P = _G.BattleNetBuddies
 local API = P and P.API
+
+-- Mindestversion des Kerns: Craft nutzt Schnittstellen von Battle.net Buddies ab 0.14.0. Ist der Kern älter (oder fehlt seine
+-- Schnittstelle), lädt Craft nicht, sondern sagt klar, was zu tun ist. Die übrigen Dateien prüfen _G.BattleNetBuddiesCraft und enden dann.
+local MIN_CORE = "0.14.0"
+local function ver(v)
+  local a, b, c = tostring(v or ""):match("^(%d+)%.(%d+)%.?(%d*)")
+  return (tonumber(a) or 0) * 10000 + (tonumber(b) or 0) * 100 + (tonumber(c) or 0)
+end
+local getMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+local coreVersion = getMeta and getMeta("BattleNetBuddies", "Version")
+if not API or ver(coreVersion) < ver(MIN_CORE) then
+  local de = GetLocale and GetLocale() == "deDE"
+  local msg = de and ("Battle.net Buddies Craft braucht Battle.net Buddies ab Version %s (gefunden: %s). Bitte Battle.net Buddies aktualisieren."):format(MIN_CORE, tostring(coreVersion or "?"))
+    or ("Battle.net Buddies Craft needs Battle.net Buddies %s or newer (found: %s). Please update Battle.net Buddies."):format(MIN_CORE, tostring(coreVersion or "?"))
+  print("|cffffcc5c[BNB Craft]|r " .. msg)
+  return
+end
+
 local PC = {}
 _G.BattleNetBuddiesCraft = PC
 

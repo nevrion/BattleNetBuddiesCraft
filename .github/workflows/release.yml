@@ -1,6 +1,8 @@
 # Beim Push eines Tags (z.B. v0.9.0): Addon packen und als GitHub-Release veröffentlichen.
 # Der Zip-Name endet auf -forever, weil WoWUp das Release-Zip nach diesem Zusatz auswählt.
-# CurseForge zieht den Tag über die Quellcode-Verknüpfung des Projekts selbst (kein Token nötig).
+# CurseForge packt den Tag selbst: dafür braucht das GitHub-Repo einen Webhook auf die CurseForge-Paket-Adresse des Projekts
+# (https://www.curseforge.com/api/projects/<ID>/package?token=<API-Token>), nur die Payload URL, Rest Standard.
+# Tags mit "beta" oder "alpha" im Namen (z.B. v0.3.1-beta) sind dort Beta bzw. Alpha, alle anderen Releases.
 name: Release
 on:
   push:
