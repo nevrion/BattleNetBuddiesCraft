@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+- **EN:** Fix: a friend with several characters showed the same professions (and recipes) on all of them, because the data was stored per Battle.net friend. Professions, recipes and requests are now stored per character. Old data is dropped once; your friends' addons send it again by themselves.
+- **DE:** Behoben: Ein Freund mit mehreren Charakteren zeigte auf allen dieselben Berufe (und Rezepte), weil die Daten je Battle.net-Freund gespeichert wurden. Berufe, Rezepte und Anfragen werden jetzt je Charakter gespeichert. Alte Daten werden einmal verworfen; die Addons deiner Freunde senden sie von selbst neu.
+
 ## 0.3.1
 - **EN:** Checks the Battle.net Buddies version on load and tells you to update if it is older than 0.14.0 instead of failing with Lua errors. First public beta.
 - **DE:** Prüft beim Laden die Version von Battle.net Buddies und meldet, dass du aktualisieren sollst, wenn sie älter als 0.14.0 ist, statt mit Lua-Fehlern abzubrechen. Erste öffentliche Beta.

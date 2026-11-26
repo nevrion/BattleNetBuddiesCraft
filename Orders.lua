@@ -148,7 +148,7 @@ PC.handlers.R = function(c, rest)
   local f = split(rest)
   local id, item = f[1], tonumber(f[2])
   if not id or id == "" or #id > 8 or not item then return end
-  local fk = API.FriendKey(c)
+  local fk = PC.CharKey(c)
   local now = time()
   if lastReq[fk] and now - lastReq[fk] < RATE then return end      -- zu viele Anfragen vom selben Freund
   lastReq[fk] = now
@@ -177,7 +177,7 @@ PC.handlers.A = function(c, rest)
   local f = split(rest)
   local o = db.orders.out[f[1] or ""]
   if not o or o.state ~= "open" or time() - o.t > EXPIRE then return end
-  local fk = API.FriendKey(c)
+  local fk = PC.CharKey(c)
   o.answers[fk] = {
     fk = fk, name = c.name, fee = (f[2] == "t" or f[2] == "g" or f[2] == "n") and f[2] or "f",
     gold = math.max(0, math.min(99999, tonumber(f[3]) or 0)),
@@ -191,7 +191,7 @@ PC.handlers.A = function(c, rest)
 end
 
 PC.handlers.C = function(c, rest)
-  local e = db.orders.inc[API.FriendKey(c) .. ":" .. (rest or "")]
+  local e = db.orders.inc[PC.CharKey(c) .. ":" .. (rest or "")]
   if not e or e.state ~= "answered" then return end
   e.state = "accepted"
   say("|cffffcc5c" .. c.name .. "|r " .. L("hat dein Angebot angenommen: ", "accepted your offer: ") .. e.qty .. "x " .. PC.ItemName(e.item)
@@ -200,7 +200,7 @@ PC.handlers.C = function(c, rest)
 end
 
 PC.handlers.X = function(c, rest)
-  local e = db.orders.inc[API.FriendKey(c) .. ":" .. (rest or "")]
+  local e = db.orders.inc[PC.CharKey(c) .. ":" .. (rest or "")]
   if not e then return end
   e.state = "closed"
   if showNextToast then showNextToast() end

@@ -228,7 +228,7 @@ PC.handlers.H = function(c, rest)
   if not db.recipesOn then return end
   local key, hash = rest:match("^(%a+)|(%x+)|%d+$")
   if not key or not PC.PROFS[key] then return end
-  local fk = PC.API().FriendKey(c)
+  local fk = PC.CharKey(c)
   local cur = db.recipes[fk] and db.recipes[fk][key]
   if cur and cur.hash == hash then return end
   local ak = fk .. key
@@ -281,7 +281,7 @@ PC.handlers.D = function(c, rest)
     end
   end
   if hashIds(ids) ~= hash then return end                    -- unvollständig oder verfälscht: verwerfen
-  local fk = PC.API().FriendKey(c)
+  local fk = PC.CharKey(c)
   db.recipes[fk] = db.recipes[fk] or {}
   db.recipes[fk][key] = { ids = ids, hash = hash, t = now, name = c.name }
   rebuildIndex()
@@ -489,7 +489,8 @@ end
 PC.OnInit(function()
   db, API = PC.DB(), PC.API()
   db.own = db.own or {}          -- Beruf -> { recipes = { [Item-ID] = {name, reag = {{id, Menge}}} }, n, hash, t }
-  db.recipes = db.recipes or {}  -- Freundesschlüssel -> Beruf -> { ids, hash, t, name }
+  db.recipes = db.recipes or {}  -- Charakterschlüssel -> Beruf -> { ids, hash, t, name }
+  for k in pairs(db.recipes) do if tostring(k):find("^tag:") then db.recipes[k] = nil end end   -- Altdaten je BattleTag (bis 0.3.1)
   rebuildIndex()
   API.RegisterTab("recipes", L("Rezepte", "Recipes"), buildRecipes, refreshRecipes)
   PC.tabRefresh[#PC.tabRefresh + 1] = function() if rows then refreshRecipes() end end

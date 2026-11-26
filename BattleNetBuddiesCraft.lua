@@ -29,6 +29,10 @@ if not API or ver(coreVersion) < ver(MIN_CORE) then
 end
 
 local PC = {}
+
+-- Berufe, Rezepte und Aufträge gehören zum einzelnen CHARAKTER, nicht zum Freund (BattleTag): ein Freund mit zwei Charakteren
+-- hat sonst überall dieselben Berufe (der zuletzt gesendete überschreibt alles). Seit 0.3.2 Schlüssel je Charakter.
+function PC.CharKey(c) return "char:" .. (c.key or (c.name or ""):lower()) end
 _G.BattleNetBuddiesCraft = PC
 
 local DE = (GetLocale and GetLocale() == "deDE")
@@ -209,7 +213,7 @@ local handlers = PC.handlers
 handlers.P = function(c, body)
   if not db.receive then return end
   local list = decodeBody(body)
-  db.profs[API.FriendKey(c)] = { list = list, t = time(), name = c.name }
+  db.profs[PC.CharKey(c)] = { list = list, t = time(), name = c.name }
   db.stats.received = (db.stats.received or 0) + 1
   db.stats.last = c.name
   API.Refresh()
@@ -221,7 +225,7 @@ local function onMessage(prefix, text, channel, sender)
   -- nur Flüstern von Namen, die der Kern als Freund kennt; alles andere wird verworfen
   local c = channel == "WHISPER" and API.IsFriend(sender) or nil
   if not c then db.stats.rejected = (db.stats.rejected or 0) + 1 return end
-  db.addon[API.FriendKey(c)] = time()   -- dieser Freund hat das Addon
+  db.addon[PC.CharKey(c)] = time()   -- dieser Freund hat das Addon
   local kind, ver, rest = (text or ""):match("^(%a)|(%d+)|(.*)$")
   if not kind or tonumber(ver) ~= PROTO then return end
   local h = handlers[kind]
@@ -244,14 +248,14 @@ PC.Ago = ago
 local function installHooks()
   API.SetProfProvider(function(c)
     if not db.receive then return nil end
-    local d = db.profs[API.FriendKey(c)]
+    local d = db.profs[PC.CharKey(c)]
     if not d then return nil end
     local keys = {}
     for _, e in ipairs(d.list) do keys[#keys + 1] = e.key end
     return keys
   end)
   API.AddTooltip(function(tt, c)
-    local d = db.receive and db.profs[API.FriendKey(c)]
+    local d = db.receive and db.profs[PC.CharKey(c)]
     if not d then return end
     for _, e in ipairs(d.list) do
       tt:AddLine(profName(e.key) .. "  " .. e.skill .. "/" .. e.max, 0.47, 0.87, 0.7)
@@ -406,7 +410,11 @@ f:SetScript("OnEvent", function(_, event, a1, a2, a3, a4)
     if db.trackShow == nil then db.trackShow = true end
     db.profs = db.profs or {}
     db.stats = db.stats or {}
-    db.addon = db.addon or {}                              -- Freundesschlüssel -> wann zuletzt vom Addon gehört
+    db.addon = db.addon or {}                              -- Charakterschlüssel -> wann zuletzt vom Addon gehört
+    -- Altdaten bis 0.3.1 lagen je BattleTag ("tag:..."): verwerfen, die Freunde senden sie je Charakter neu
+    for _, t in ipairs({ db.profs, db.addon }) do
+      for k in pairs(t) do if tostring(k):find("^tag:") then t[k] = nil end end
+    end
     if not API then say(L("Battle.net Buddies fehlt oder ist zu alt (Schnittstelle).", "Battle.net Buddies is missing or too old (API).")) return end
     installHooks()
     API.RegisterTab("craft", "Craft", buildTab, refreshTab)
