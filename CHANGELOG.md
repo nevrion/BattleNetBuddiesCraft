@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+- **EN:** The *Craft* tab now shows the recipe status (which of your recipes were read, how many recipes arrived from friends) and has a button to clear the material tracker. Everything is reachable from the window, no chat commands needed.
+- **DE:** Der Reiter *Craft* zeigt jetzt den Rezept-Status (welche deiner Rezepte gelesen wurden, wie viele Rezepte von Freunden angekommen sind) und hat einen Knopf zum Leeren der Materialverfolgung. Alles ist im Fenster erreichbar, Chat-Befehle sind nicht nötig.
+
 ## 0.3.2
 - **EN:** Fix: a friend with several characters showed the same professions (and recipes) on all of them, because the data was stored per Battle.net friend. Professions, recipes and requests are now stored per character. Old data is dropped once; your friends' addons send it again by themselves.
 - **DE:** Behoben: Ein Freund mit mehreren Charakteren zeigte auf allen dieselben Berufe (und Rezepte), weil die Daten je Battle.net-Freund gespeichert wurden. Berufe, Rezepte und Anfragen werden jetzt je Charakter gespeichert. Alte Daten werden einmal verworfen; die Addons deiner Freunde senden sie von selbst neu.

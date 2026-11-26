@@ -268,7 +268,7 @@ end
 -- Reiter "Craft" im Hauptfenster von Battle.net Buddies
 ----------------------------------------------------------------------
 
-local ownText, friendsText, statText, checks = nil, nil, nil, {}
+local ownText, recipesText, friendsText, statText, checks = nil, nil, nil, nil, {}
 
 local function listLine(list)
   local t = {}
@@ -282,6 +282,20 @@ local function refreshTab()
   for _, c in ipairs(checks) do c:Refresh() end
   local own = readOwn()
   ownText:SetText(#own > 0 and listLine(own) or L("nicht lesbar (Probe ausführen)", "not readable (run the probe)"))
+  -- Rezept-Status: was von dir gelesen wurde und was von Freunden angekommen ist
+  if recipesText then
+    local mine, n = {}, 0
+    for k, d in pairs(db.own or {}) do mine[#mine + 1] = (PC.ProfName and PC.ProfName(k) or k) .. " " .. (d.n or 0); n = n + 1 end
+    table.sort(mine)
+    local chars, total = 0, 0
+    for _, byProf in pairs(db.recipes or {}) do
+      chars = chars + 1
+      for _, r in pairs(byProf) do total = total + #(r.ids or {}) end
+    end
+    recipesText:SetText(L("Deine Rezepte: ", "Your recipes: ")
+      .. (n > 0 and table.concat(mine, ", ") or L("noch keine gelesen - öffne jeden Beruf einmal im Handwerksfenster", "none read yet - open each profession once in the trade skill window"))
+      .. "\n" .. L("Rezepte von Freunden: ", "Friends' recipes: ") .. total .. L(" von ", " from ") .. chars .. L(" Charakteren", " characters"))
+  end
   local rows = {}
   for _, d in pairs(db.profs) do rows[#rows + 1] = d end
   table.sort(rows, function(a, b) return (a.name or "") < (b.name or "") end)
@@ -330,9 +344,12 @@ local function buildTab(page)
 
   head(L("Deine Berufe", "Your professions"), -190)
   ownText = U.Text(page, 12, C.text); ownText:SetPoint("TOPLEFT", 12, -212)
-  head(L("Berufe deiner Freunde", "Your friends' professions"), -240)
+  recipesText = U.Text(page, 11, C.dim)
+  recipesText:SetPoint("TOPLEFT", 12, -232); recipesText:SetWidth(440); recipesText:SetJustifyV("TOP")
+  if recipesText.SetSpacing then recipesText:SetSpacing(3) end
+  head(L("Berufe deiner Freunde", "Your friends' professions"), -278)
   friendsText = U.Text(page, 11, C.text)
-  friendsText:SetPoint("TOPLEFT", 12, -262); friendsText:SetWidth(440); friendsText:SetJustifyV("TOP")
+  friendsText:SetPoint("TOPLEFT", 12, -300); friendsText:SetWidth(440); friendsText:SetJustifyV("TOP")
   if friendsText.SetSpacing then friendsText:SetSpacing(4) end
 
   statText = U.Text(page, 10, C.dim); statText:SetPoint("BOTTOMLEFT", 12, 40)
@@ -340,6 +357,10 @@ local function buildTab(page)
   send:SetPoint("BOTTOMLEFT", 12, 10)
   local probe = U.FlatButton(page, L("Probe in den Chat", "Probe to chat"), 150, 24, function() PC.Probe() end)
   probe:SetPoint("LEFT", send, "RIGHT", 8, 0)
+  local clr = U.FlatButton(page, L("Material leeren", "Clear materials"), 130, 24, function()
+    if PC.ClearTrack then PC.ClearTrack() end
+  end)
+  clr:SetPoint("LEFT", probe, "RIGHT", 8, 0)
 end
 
 ----------------------------------------------------------------------
